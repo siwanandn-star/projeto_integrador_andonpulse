@@ -1,0 +1,424 @@
+/* ==========================================
+   1. CORES (variáveis)
+   Mudou aqui, mudou no site todo.
+   Estas são as cores do tema NOITE (o padrão)
+   ========================================== */
+:root {
+    --fundo: #121824;
+    --cartao: #1E293B;
+    --borda: #334155;
+    --escuro: #0F172A;
+    --destaque: #0EA5E9;
+    --destaque-claro: #38BDF8;
+    --texto: #F8FAFC;
+    --texto-suave: #94A3B8;
+    --verde: #10B981;
+    --amarelo: #F59E0B;
+    --vermelho: #EF4444;
+    --fundo-ok: #14332a;
+    --fundo-erro: #3d1f1f;
+    --fundo-erro-forte: #5a2323;
+}
+
+/* ==========================================
+   2. BASE DA PÁGINA
+   ========================================== */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ==========================================
+   3. TOPO E MENU
+   ========================================== */
+.topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 5%;
+    background: var(--escuro);
+    border-bottom: 2px solid var(--borda);
+}
+
+.logo { font-size: 24px; font-weight: bold; }
+.logo span { color: var(--destaque); }
+
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+nav a { color: var(--texto-suave); }
+nav a:hover { color: var(--destaque-claro); }
+nav .usuario { color: var(--texto); font-size: 14px; }
+
+/* ==========================================
+   4. CARTÃO DE CONTEÚDO E RODAPÉ
+   ========================================== */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    background: var(--cartao);
+    border-radius: 10px;
+}
+
+.estreito { max-width: 480px; }
+.subtitulo { color: var(--texto-suave); margin: -6px 0 10px; font-size: 14px; }
+
+.rodape {
+    text-align: center;
+    padding: 20px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+/* ==========================================
+   5. FORMULÁRIOS
+   ========================================== */
+.formulario label,
+.formulario .rotulo {
+    display: block;
+    margin: 14px 0 6px;
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.formulario input,
+.formulario select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--escuro);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+    outline: none;
+    border-color: var(--destaque);
+}
+
+.botao {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: var(--destaque);
+    color: var(--texto);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.botao:hover { background: var(--destaque-claro); }
+
+/* ==========================================
+   6. AVISOS
+   ========================================== */
+.aviso { padding: 10px 14px; border-radius: 6px; margin-bottom: 10px; }
+.aviso p { margin: 4px 0; }
+.erro { background: var(--fundo-erro); border: 1px solid var(--vermelho); }
+.sucesso { background: var(--fundo-ok); border: 1px solid var(--verde); }
+
+/* ==========================================
+   7. TELAS DE CADASTRO (CRUD)
+   ========================================== */
+.barra-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.barra-topo h2 { margin: 0; color: var(--destaque-claro); }
+
+.botao-auto {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--destaque);
+    color: var(--texto);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+.botao-auto:hover { background: var(--destaque-claro); }
+.botao-perigo { background: var(--vermelho); }
+.botao-perigo:hover { background: #DC2626; }
+.botao-secundario { background: var(--borda); }
+.botao-secundario:hover { background: #475569; }
+
+.busca { display: flex; gap: 8px; margin-bottom: 16px; }
+.busca input {
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--escuro);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+}
+
+.tabela-rolagem { overflow-x: auto; }
+
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--borda);
+}
+.tabela th { background: var(--escuro); color: var(--destaque-claro); }
+.tabela tr:hover td { background: var(--borda); }
+
+.status {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #fff;
+    white-space: nowrap;
+}
+.status-ativa { background: var(--verde); }
+.status-manutencao { background: var(--amarelo); }
+.status-defeito { background: var(--vermelho); }
+
+.link-acao { color: var(--destaque-claro); margin-right: 12px; }
+.link-acao:hover { text-decoration: underline; }
+
+.acoes { display: flex; gap: 10px; margin-top: 20px; }
+
+/* ==========================================
+   8. DASHBOARD (TELA 1)
+   ========================================== */
+.largo { max-width: 1200px; }
+
+.ao-vivo {
+    background: var(--fundo-ok);
+    color: var(--verde);
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.cartao-info {
+    background: var(--escuro);
+    border-left: 4px solid var(--destaque);
+    border-radius: 8px;
+    padding: 14px;
+}
+.cartao-info .titulo { color: var(--texto-suave); font-size: 13px; }
+.cartao-info .numero { font-size: 28px; font-weight: bold; margin-top: 4px; }
+.cartao-info .detalhe { color: var(--texto-suave); font-size: 12px; margin-top: 4px; }
+
+.alarme {
+    background: var(--fundo-erro);
+    border: 1px solid var(--vermelho);
+    border-left-width: 6px;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    animation: piscar 1.2s infinite;
+}
+@keyframes piscar { 50% { background: var(--fundo-erro-forte); } }
+
+.linha-rolagem { overflow-x: auto; padding-bottom: 10px; }
+.linha { display: flex; align-items: center; min-width: max-content; }
+
+.maquina {
+    width: 150px;
+    flex-shrink: 0;
+    background: var(--escuro);
+    border: 2px solid var(--borda);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+}
+.maquina.st-ativa { border-color: var(--verde); }
+.maquina.st-manutencao { border-color: var(--amarelo); }
+.maquina.st-defeito { border-color: var(--vermelho); }
+
+.maquina .status { display: inline-block; margin-bottom: 10px; }
+.maquina h4 { margin: 0; }
+.maquina .nome { color: var(--texto-suave); font-size: 13px; min-height: 34px; margin: 2px 0 8px; }
+
+.foto {
+    height: 80px;
+    margin-bottom: 8px;
+    background: var(--cartao);
+    border: 1px dashed var(--borda);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--texto-suave);
+    font-size: 22px;
+    font-weight: bold;
+    overflow: hidden;
+}
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+
+.pct { font-size: 20px; font-weight: bold; }
+.barra { height: 8px; margin-top: 6px; background: var(--borda); border-radius: 4px; overflow: hidden; }
+.barra.grande { height: 14px; }
+.barra div { height: 100%; border-radius: 4px; }
+.ef-verde { background: var(--verde); }
+.ef-amarelo { background: var(--amarelo); }
+.ef-vermelho { background: var(--vermelho); }
+.ef-azul { background: var(--destaque); }
+.ef-vazio { background: transparent; }
+
+.esteira {
+    width: 36px;
+    height: 12px;
+    flex-shrink: 0;
+    background: repeating-linear-gradient(90deg, var(--borda) 0 8px, var(--escuro) 8px 16px);
+    animation: rolar 0.8s linear infinite;
+}
+@keyframes rolar { to { background-position: 16px 0; } }
+.esteira.parada { animation: none; background: var(--vermelho); opacity: 0.6; }
+
+.lote {
+    margin-top: 24px;
+    padding: 14px;
+    background: var(--escuro);
+    border-radius: 8px;
+}
+.lote h3 { margin-top: 0; }
+
+/* ==========================================
+   9. FORMULÁRIO DE APONTAMENTO (TELA 2)
+   Etapas numeradas, campos grandes e coloridos
+   ========================================== */
+
+/* O título de cada etapa: bolinha numerada + texto */
+.passo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 4px;
+    font-weight: bold;
+    font-size: 16px;
+}
+.passo .num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--destaque);
+    color: #fff;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Campos maiores: fáceis de tocar com luva ou no tablet */
+.formulario select,
+.formulario input[type="date"],
+.formulario input[type="number"] {
+    padding: 13px 12px;
+    font-size: 16px;
+}
+.formulario input[type="number"] { font-size: 20px; font-weight: bold; }
+
+/* Quatro campos de peças em 2 colunas */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+}
+
+/* Cada campo de peças usa a cor do semáforo do painel */
+.formulario .campo-boas input { border: 2px solid var(--verde); }
+.formulario .campo-boas label { color: var(--verde); }
+.formulario .campo-refugo input { border: 2px solid var(--vermelho); }
+.formulario .campo-refugo label { color: var(--vermelho); }
+.formulario .campo-retrabalho input { border: 2px solid var(--amarelo); }
+.formulario .campo-retrabalho label { color: var(--amarelo); }
+
+/* O turno em 3 botões grandes (são "radios" escondidos) */
+.turnos { display: flex; gap: 8px; }
+.formulario .turno { flex: 1; margin: 0; font-size: 16px; }
+.formulario .turnos input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    padding: 0;
+    border: 0;
+}
+.turno span {
+    display: block;
+    text-align: center;
+    padding: 14px 0;
+    border-radius: 8px;
+    background: var(--escuro);
+    border: 1px solid var(--borda);
+    color: var(--texto-suave);
+    cursor: pointer;
+}
+.turno input:checked + span {
+    background: var(--destaque);
+    border-color: var(--destaque);
+    color: #fff;
+    font-weight: bold;
+}
+.turno input:focus-visible + span {
+    outline: 2px solid var(--destaque-claro);
+    outline-offset: 2px;
+}
+
+/* Resumo da eficiência, calculado enquanto o operador digita */
+.resumo-ef {
+    background: var(--escuro);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 6px;
+}
+.linha-ef {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+.linha-ef strong { color: var(--texto); }
+
+/* Botão principal bem grande */
+.botao-grande { padding: 16px; font-size: 17px; }
+
+/* ==========================================
+   10. TEMA DIA
+   O tema noite é o padrão (variáveis do :root).
+   Aqui só trocamos as cores quando o body tem tema-dia
+   ========================================== */
+body.tema-dia {
+    --fundo: #F1F5F9;
+    --cartao: #FFFFFF;
+    --borda: #CBD5E1;
+    --escuro: #E2E8F0;
+    --destaque: #0369A1;
+    --destaque-claro: #0369A1;
+    --texto: #0F172A;
+    --texto-suave: #475569;
+    --verde: #15803D;
+    --amarelo: #B45309;
+    --vermelho: #B91C1C;
+    --fundo-ok: #DCFCE7;
+    --fundo-erro: #FEE2E2;
+    --fundo-erro-forte: #FECACA;
+}
+/* Botões azuis precisam de letra branca no tema claro */
+body.tema-dia .botao,
+body.tema-dia .botao-auto { color: #fff; }
+body.tema-dia .botao-secundario { color: var(--texto); }
